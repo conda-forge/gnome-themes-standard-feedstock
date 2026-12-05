@@ -9,7 +9,7 @@ source:
   sha256: 7c4ba0bff001f06d8983cfc105adaac42df1d1267a2591798a780bac557a5819
 
 build:
-  number: 2
+  number: 3
   skip: true  # [win]
 
 requirements:
@@ -19,6 +19,7 @@ requirements:
     - autoconf
     - gnuconfig  # [unix]
     - {{ compiler('c') }}
+    - {{ stdlib("c") }}
     - intltool
     - perl-xml-parser
   host:
