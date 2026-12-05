@@ -22,26 +22,29 @@ requirements:
     - autoconf
     - if: unix
       then: gnuconfig
-    - ${{ compiler('c') }}
+    - ${{ compiler("c") }}
     - ${{ stdlib("c") }}
+    - gtk3  # needed for gtk-update-icon-cache; see gtk2-feedstock#24
     - intltool
     - perl-xml-parser
   host:
     - atk
     - cairo
     - fontconfig
+    - fonts-conda-ecosystem
     - freetype
     - gdk-pixbuf
     - gettext
     - glib
+    - gtk2
     - pango
     - librsvg
-    - gtk2
-    - fonts-conda-ecosystem
+    - xorg-xorgproto
+    - zlib
   run:
-    - pango
-    - gtk2
     - fonts-conda-ecosystem
+    - gtk2
+    - pango
 
 tests:
   - script:
