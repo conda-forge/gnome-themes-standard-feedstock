@@ -37,14 +37,19 @@ requirements:
     - gettext
     - glib
     - gtk2
+    - harfbuzz
     - pango
     - librsvg
     - xorg-xorgproto
     - zlib
+  ignore_run_exports:
+    from_package:
+      - gettext
+      - librsvg
+      - zlib
   run:
     - fonts-conda-ecosystem
     - gtk2
-    - pango
 
 tests:
   - script:
@@ -60,4 +65,3 @@ extra:
   recipe-maintainers:
     - izahn
     - pkgw
-
