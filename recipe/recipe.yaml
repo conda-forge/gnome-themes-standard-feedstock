@@ -1,0 +1,67 @@
+schema_version: 1
+
+context:
+  version: "3.28"
+
+package:
+  name: gnome-themes-standard
+  version: ${{ version }}
+
+source:
+  url: https://download.gnome.org/sources/gnome-themes-extra/${{ version }}/gnome-themes-extra-${{ version }}.tar.xz
+  sha256: 7c4ba0bff001f06d8983cfc105adaac42df1d1267a2591798a780bac557a5819
+
+build:
+  number: 3
+  skip: win
+
+requirements:
+  build:
+    - make
+    - pkgconf
+    - autoconf
+    - if: unix
+      then: gnuconfig
+    - ${{ compiler("c") }}
+    - ${{ stdlib("c") }}
+    - gtk3  # needed for gtk-update-icon-cache; see gtk2-feedstock#24
+    - intltool
+    - perl-xml-parser
+  host:
+    - atk
+    - cairo
+    - fontconfig
+    - fonts-conda-ecosystem
+    - freetype
+    - gdk-pixbuf
+    - gettext
+    - glib
+    - gtk2
+    - harfbuzz
+    - pango
+    - librsvg
+    - xorg-xorgproto
+    - zlib
+  ignore_run_exports:
+    from_package:
+      - gettext
+      - librsvg
+      - zlib
+  run:
+    - fonts-conda-ecosystem
+    - gtk2
+
+tests:
+  - script:
+      - test -f ${PREFIX}/share/themes/Adwaita/gtk-2.0/gtkrc
+
+about:
+  license: LGPL-2.1-or-later
+  license_file: LICENSE
+  summary: Extra Themes for GNOME Applications
+  homepage: https://gitlab.gnome.org/GNOME/gnome-themes-extra
+
+extra:
+  recipe-maintainers:
+    - izahn
+    - pkgw
