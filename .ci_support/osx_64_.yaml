@@ -1,21 +1,27 @@
-MACOSX_DEPLOYMENT_TARGET:
-- '10.9'
+MACOSX_SDK_VERSION:
+- '11.0'
 c_compiler:
 - clang
 c_compiler_version:
-- '11'
+- '22'
+c_stdlib:
+- macosx_deployment_target
+c_stdlib_version:
+- '11.0'
 cairo:
-- '1.16'
+- '1'
 channel_sources:
 - conda-forge
 channel_targets:
 - conda-forge main
 fontconfig:
-- '2.13'
+- '2'
 freetype:
 - '2'
 gdk_pixbuf:
 - '2'
+gettext:
+- '1'
 glib:
 - '2'
 librsvg:
@@ -23,17 +29,6 @@ librsvg:
 macos_machine:
 - x86_64-apple-darwin13.4.0
 pango:
-- '1.50'
-pin_run_as_build:
-  cairo:
-    max_pin: x.x
-  fontconfig:
-    max_pin: x
-  freetype:
-    max_pin: x
-  librsvg:
-    max_pin: x
-  pango:
-    max_pin: x.x
+- '1'
 target_platform:
 - osx-64
