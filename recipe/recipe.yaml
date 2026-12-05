@@ -1,25 +1,29 @@
-{% set version = "3.28" %}
+schema_version: 1
+
+context:
+  version: "3.28"
 
 package:
   name: gnome-themes-standard
-  version: {{ version }}
+  version: ${{ version }}
 
 source:
-  url: https://download.gnome.org/sources/gnome-themes-extra/{{ version }}/gnome-themes-extra-{{ version }}.tar.xz
+  url: https://download.gnome.org/sources/gnome-themes-extra/${{ version }}/gnome-themes-extra-${{ version }}.tar.xz
   sha256: 7c4ba0bff001f06d8983cfc105adaac42df1d1267a2591798a780bac557a5819
 
 build:
   number: 3
-  skip: true  # [win]
+  skip: win
 
 requirements:
   build:
     - make
     - pkg-config
     - autoconf
-    - gnuconfig  # [unix]
-    - {{ compiler('c') }}
-    - {{ stdlib("c") }}
+    - if: unix
+      then: gnuconfig
+    - ${{ compiler('c') }}
+    - ${{ stdlib("c") }}
     - intltool
     - perl-xml-parser
   host:
@@ -33,23 +37,24 @@ requirements:
     - pango
     - librsvg
     - gtk2
-    - fonts-conda-ecosystem    
+    - fonts-conda-ecosystem
   run:
     - pango
     - gtk2
     - fonts-conda-ecosystem
 
-test:
-  commands:
-    - test -f ${PREFIX}/share/themes/Adwaita/gtk-2.0/gtkrc
+tests:
+  - script:
+      - test -f ${PREFIX}/share/themes/Adwaita/gtk-2.0/gtkrc
 
 about:
-  home: https://gitlab.gnome.org/GNOME/gnome-themes-extra
   license: LGPL-2.1-or-later
   license_file: LICENSE
   summary: Extra Themes for GNOME Applications
+  homepage: https://gitlab.gnome.org/GNOME/gnome-themes-extra
 
 extra:
   recipe-maintainers:
     - izahn
     - pkgw
+
