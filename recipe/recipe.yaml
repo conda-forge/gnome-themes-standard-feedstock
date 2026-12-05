@@ -18,7 +18,7 @@ build:
 requirements:
   build:
     - make
-    - pkg-config
+    - pkgconf
     - autoconf
     - if: unix
       then: gnuconfig
